@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Custom app colours (maroon + pink theme) -->
+    <color name="primary">#800020</color>
+    <color name="primary_dark">#500014</color>
+    <color name="accent">#EC407A</color>
+    <color name="background">#FFF0F3</color>
+    <color name="card">#FFFFFF</color>
+    <color name="text_main">#2B0C15</color>
+    <color name="text_muted">#7A5862</color>
+    <color name="result_bg">#FCE4EC</color>
+    <color name="danger">#C62828</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

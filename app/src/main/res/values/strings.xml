@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Electricity Bill Estimator</string>
+
+    <!-- Student details (About page) -->
+    <string name="student_name">NUR ADILA INSYIRAH BINTI ADZMAN</string>
+    <string name="student_id">Student ID: 2024442442</string>
+    <string name="course">ICT602 – Mobile Technology and Development</string>
+    <string name="github_url">https://github.com/naidelliona/ElectricityBillEstimator</string>
+
+    <string-array name="months">
+        <item>-- Select month --</item>
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+</resources>

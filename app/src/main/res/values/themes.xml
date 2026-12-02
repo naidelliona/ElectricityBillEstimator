@@ -1,0 +1,15 @@
+<resources>
+    <!-- Light theme with a title bar (ActionBar) showing the app name -->
+    <style name="Theme.ElectricityBill" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSecondaryVariant">@color/accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:windowBackground">@color/background</item>
+        <!-- Dark status bar background, so light status bar icons -->
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
