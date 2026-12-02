@@ -10,6 +10,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 
 import java.util.List;
+import java.util.Locale;
 
 public class BillAdapter extends ArrayAdapter<Bill> {
 
@@ -24,9 +25,12 @@ public class BillAdapter extends ArrayAdapter<Bill> {
             convertView = LayoutInflater.from(getContext()).inflate(R.layout.item_bill, parent, false);
         }
         Bill bill = getItem(position);
+        TextView textBadge = convertView.findViewById(R.id.textItemBadge);
         TextView textMonth = convertView.findViewById(R.id.textItemMonth);
         TextView textFinal = convertView.findViewById(R.id.textItemFinal);
         if (bill != null) {
+            String shortMonth = bill.month.length() >= 3 ? bill.month.substring(0, 3) : bill.month;
+            textBadge.setText(shortMonth.toUpperCase(Locale.US));
             textMonth.setText(bill.month);
             textFinal.setText(BillCalculator.rm(bill.finalCost));
         }

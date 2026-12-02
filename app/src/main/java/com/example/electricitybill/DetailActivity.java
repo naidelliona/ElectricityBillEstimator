@@ -4,52 +4,50 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.SeekBar;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.slider.Slider;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 public class DetailActivity extends AppCompatActivity {
 
-    Spinner spinnerMonth;
-    EditText editUnits;
-    SeekBar seekRebate;
-    TextView textRebate, textTotal, textFinal;
-    Button btnUpdate, btnDelete;
+    TextInputLayout tilMonth, tilUnits;
+    MaterialAutoCompleteTextView inputMonth;
+    TextInputEditText inputUnits;
+    Slider sliderRebate;
+    TextView textRebate, textMonthLabel, textFinal, textTotal;
+    MaterialButton btnUpdate, btnDelete;
 
     DBHelper dbHelper;
     long billId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        UiHelper.enableEdgeToEdge(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail);
+        UiHelper.setupToolbar(this, true);
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
-
-        spinnerMonth = findViewById(R.id.spinnerDetailMonth);
-        editUnits = findViewById(R.id.editDetailUnits);
-        seekRebate = findViewById(R.id.seekDetailRebate);
+        tilMonth = findViewById(R.id.tilDetailMonth);
+        tilUnits = findViewById(R.id.tilDetailUnits);
+        inputMonth = findViewById(R.id.inputDetailMonth);
+        inputUnits = findViewById(R.id.inputDetailUnits);
+        sliderRebate = findViewById(R.id.sliderDetailRebate);
         textRebate = findViewById(R.id.textDetailRebate);
-        textTotal = findViewById(R.id.textDetailTotal);
+        textMonthLabel = findViewById(R.id.textDetailMonth);
         textFinal = findViewById(R.id.textDetailFinal);
+        textTotal = findViewById(R.id.textDetailTotal);
         btnUpdate = findViewById(R.id.btnUpdate);
         btnDelete = findViewById(R.id.btnDelete);
         dbHelper = new DBHelper(this);
 
-        ArrayAdapter<CharSequence> monthAdapter = ArrayAdapter.createFromResource(
-                this, R.array.months, android.R.layout.simple_spinner_item);
-        monthAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerMonth.setAdapter(monthAdapter);
-
-        // Load the selected record
         billId = getIntent().getLongExtra("bill_id", -1);
         Bill bill = dbHelper.getBill(billId);
         if (bill == null) {
@@ -58,29 +56,21 @@ public class DetailActivity extends AppCompatActivity {
             return;
         }
 
-        spinnerMonth.setSelection(monthAdapter.getPosition(bill.month));
-        editUnits.setText(String.valueOf(bill.units));
-        seekRebate.setProgress(bill.rebate);
-        textRebate.setText("Rebate: " + bill.rebate + "%");
+        inputMonth.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1,
+                getResources().getStringArray(R.array.months)));
+        inputMonth.setText(bill.month, false);
+        inputUnits.setText(String.valueOf(bill.units));
+        sliderRebate.setValue(bill.rebate);
+        sliderRebate.setLabelFormatter(value -> (int) value + "%");
+        textRebate.setText(bill.rebate + "%");
         showTotals();
 
-        // Recalculate as soon as the user edits something
-        seekRebate.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                textRebate.setText("Rebate: " + progress + "%");
-                showTotals();
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-            }
+        inputMonth.setOnItemClickListener((parent, view, position, id) -> showTotals());
+        sliderRebate.addOnChangeListener((slider, value, fromUser) -> {
+            textRebate.setText((int) value + "%");
+            showTotals();
         });
-        editUnits.addTextChangedListener(new TextWatcher() {
+        inputUnits.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
             }
@@ -91,6 +81,7 @@ public class DetailActivity extends AppCompatActivity {
 
             @Override
             public void afterTextChanged(Editable s) {
+                tilUnits.setError(null);
                 showTotals();
             }
         });
@@ -99,10 +90,11 @@ public class DetailActivity extends AppCompatActivity {
         btnDelete.setOnClickListener(v -> confirmDelete());
     }
 
-    /** Returns the units (1 to 1000), or -1 if the input is not valid. */
+    // Returns the units (1 to 1000), or -1 if the input is not valid.
     private int readUnits() {
         try {
-            int units = Integer.parseInt(editUnits.getText().toString().trim());
+            String text = inputUnits.getText() == null ? "" : inputUnits.getText().toString().trim();
+            int units = Integer.parseInt(text);
             return (units >= 1 && units <= 1000) ? units : -1;
         } catch (NumberFormatException e) {
             return -1;
@@ -110,33 +102,34 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     private void showTotals() {
+        textMonthLabel.setText("Final cost for " + inputMonth.getText().toString());
         int units = readUnits();
         if (units == -1) {
-            textTotal.setText("Total charges: -");
-            textFinal.setText("Final cost: -");
+            textFinal.setText("RM -");
+            textTotal.setText("Enter 1 to 1000 kWh");
             return;
         }
         double total = BillCalculator.totalCharges(units);
-        double finalCost = BillCalculator.finalCost(total, seekRebate.getProgress());
-        textTotal.setText("Units: " + units + " kWh\nTotal charges: " + BillCalculator.rm(total));
-        textFinal.setText("Final cost: " + BillCalculator.rm(finalCost));
+        double finalCost = BillCalculator.finalCost(total, (int) sliderRebate.getValue());
+        textFinal.setText(BillCalculator.rm(finalCost));
+        textTotal.setText(units + " kWh  •  Total charges " + BillCalculator.rm(total));
     }
 
     private void updateRecord() {
-        if (spinnerMonth.getSelectedItemPosition() == 0) {
-            Toast.makeText(this, "Please select a month", Toast.LENGTH_SHORT).show();
+        String month = inputMonth.getText().toString().trim();
+        if (month.isEmpty()) {
+            tilMonth.setError("Please select a month");
             return;
         }
         int units = readUnits();
         if (units == -1) {
-            editUnits.setError("Units must be between 1 and 1000 kWh");
-            editUnits.requestFocus();
+            tilUnits.setError("Units must be between 1 and 1000 kWh");
+            inputUnits.requestFocus();
             return;
         }
-        int rebate = seekRebate.getProgress();
+        int rebate = (int) sliderRebate.getValue();
         double total = BillCalculator.totalCharges(units);
         double finalCost = BillCalculator.finalCost(total, rebate);
-        String month = spinnerMonth.getSelectedItem().toString();
 
         if (dbHelper.updateBill(billId, month, units, total, rebate, finalCost) > 0) {
             Toast.makeText(this, "Record updated", Toast.LENGTH_SHORT).show();
@@ -147,9 +140,9 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     private void confirmDelete() {
-        new AlertDialog.Builder(this)
-                .setTitle("Delete record?")
-                .setMessage("This bill will be removed permanently.")
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Delete this bill?")
+                .setMessage("This record will be removed permanently.")
                 .setPositiveButton("Delete", (dialog, which) -> {
                     dbHelper.deleteBill(billId);
                     Toast.makeText(this, "Record deleted", Toast.LENGTH_SHORT).show();
@@ -157,11 +150,5 @@ public class DetailActivity extends AppCompatActivity {
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
-    }
-
-    @Override
-    public boolean onSupportNavigateUp() {
-        finish();
-        return true;
     }
 }

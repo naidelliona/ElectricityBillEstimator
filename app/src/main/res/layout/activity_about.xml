@@ -1,102 +1,203 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
+    android:background="@drawable/bg_page"
+    android:orientation="vertical"
     tools:context=".AboutActivity">
 
-    <LinearLayout
+    <include layout="@layout/app_toolbar" />
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="24dp">
 
-        <ImageView
-            android:layout_width="120dp"
-            android:layout_height="160dp"
-            android:contentDescription="Student photo"
-            android:scaleType="centerCrop"
-            android:src="@drawable/student_photo" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="NUR ADILA INSYIRAH BINTI ADZMAN"
-            android:textColor="@color/primary"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="2024442442" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/course" />
-
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="About this app"
-            android:textColor="@color/primary"
-            android:textStyle="bold" />
+            android:orientation="vertical">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Electricity Bill Estimator calculates your monthly electricity bill using block tariff rates (21.8, 33.4, 51.6 and 54.6 sen/kWh), applies your rebate, and saves every result in an offline database on your phone." />
+            <!-- Profile header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_hero"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingStart="24dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="28dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="How to use"
-            android:textColor="@color/primary"
-            android:textStyle="bold" />
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:layout_width="112dp"
+                    android:layout_height="112dp"
+                    android:contentDescription="Student photo"
+                    android:padding="3dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/student_photo"
+                    app:shapeAppearanceOverlay="@style/ShapeCircle"
+                    app:strokeColor="@color/baby_blue"
+                    app:strokeWidth="4dp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="1. On the main page, choose the month.\n2. Enter the electricity used in kWh (1 to 1000).\n3. Slide the bar to set the rebate (0% to 5%).\n4. Tap CALCULATE to see the total charges and final cost.\n5. Tap SAVE TO HISTORY to store the result.\n6. Tap VIEW HISTORY (or History in the title bar) to see all saved months.\n7. Tap a month to view its details, edit and UPDATE it, or DELETE it.\n8. Tap CLEAR to reset the form." />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="@string/student_name"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="App website"
-            android:textColor="@color/primary"
-            android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/student_id"
+                    android:textColor="@color/baby_blue_on_maroon" />
 
-        <TextView
-            android:id="@+id/textWebsite"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:autoLink="web"
-            android:linksClickable="true"
-            android:textColorLink="@color/primary"
-            android:minHeight="48dp"
-            android:text="@string/github_url" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_chip"
+                    android:paddingStart="14dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/course"
+                    android:textColor="@color/maroon_dark"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
-        <Button
-            android:id="@+id/btnWebsite"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="OPEN GITHUB PAGE" />
+            <!-- About this app -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ElectricityBill.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                app:cardElevation="3dp">
 
-        <TextView
-            android:id="@+id/textCopyright"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:gravity="center"
-            android:textColor="@color/text_muted"
-            android:textSize="12sp" />
-    </LinearLayout>
-</ScrollView>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="About this app"
+                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                        android:textColor="@color/maroon"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Electricity Bill Estimator calculates your monthly electricity bill using block tariff rates (21.8, 33.4, 51.6 and 54.6 sen/kWh), applies your rebate, and saves every result in an offline database on your phone."
+                        android:textColor="@color/text_main" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- How to use -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ElectricityBill.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="16dp"
+                app:cardElevation="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="How to use"
+                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                        android:textColor="@color/maroon"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="4dp"
+                        android:text="1. On the main page, choose the month.\n2. Enter the electricity used in kWh (1 to 1000).\n3. Slide the bar to set the rebate (0% to 5%).\n4. Tap Calculate to see the total charges and final cost.\n5. Tap Save to history to store the result.\n6. Tap View history (or the clock icon in the title bar) to see all saved months.\n7. Tap a month to view its details, edit and Update it, or Delete it.\n8. Tap Clear to reset the form."
+                        android:textColor="@color/text_main" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Website -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ElectricityBill.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="16dp"
+                app:cardElevation="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="App website"
+                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                        android:textColor="@color/maroon"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/textWebsite"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:autoLink="web"
+                        android:linksClickable="true"
+                        android:minHeight="48dp"
+                        android:text="@string/github_url"
+                        android:textColorLink="@color/baby_blue_dark" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnWebsite"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:text="Open GitHub page"
+                        app:icon="@drawable/ic_open" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/textCopyright"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                android:textColor="@color/text_muted" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

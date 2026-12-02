@@ -1,15 +1,49 @@
 <resources>
-    <!-- Light theme with a title bar (ActionBar) showing the app name -->
-    <style name="Theme.ElectricityBill" parent="Theme.MaterialComponents.Light.DarkActionBar">
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryVariant">@color/primary_dark</item>
+    <!-- Modern Material 3 light theme: maroon + baby blue.
+         The title bar is a MaterialToolbar inside each page (see layout/app_toolbar.xml). -->
+    <style name="Theme.ElectricityBill" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/maroon</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/accent</item>
-        <item name="colorSecondaryVariant">@color/accent</item>
+        <item name="colorPrimaryContainer">@color/maroon_container</item>
+        <item name="colorOnPrimaryContainer">@color/maroon_dark</item>
+
+        <item name="colorSecondary">@color/baby_blue_dark</item>
         <item name="colorOnSecondary">@color/white</item>
-        <item name="android:statusBarColor">@color/primary_dark</item>
-        <item name="android:windowBackground">@color/background</item>
-        <!-- Dark status bar background, so light status bar icons -->
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorSecondaryContainer">@color/baby_blue_light</item>
+        <item name="colorOnSecondaryContainer">@color/maroon_dark</item>
+
+        <item name="android:colorBackground">@color/baby_blue_soft</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/text_main</item>
+        <item name="colorOnSurfaceVariant">@color/text_muted</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorError">@color/danger</item>
+
+        <item name="android:windowBackground">@color/baby_blue_soft</item>
+        <!-- Keep cards pure white (no maroon tint on raised surfaces) -->
+        <item name="elevationOverlayEnabled">false</item>
+    </style>
+
+    <!-- White title bar text and icons on the maroon gradient -->
+    <style name="ThemeOverlay.ElectricityBill.Toolbar" parent="ThemeOverlay.Material3.Dark.ActionBar">
+        <item name="colorControlNormal">@color/white</item>
+    </style>
+
+    <!-- Round student photo -->
+    <style name="ShapeCircle">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Card used for every white panel -->
+    <style name="Widget.ElectricityBill.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">6dp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+    </style>
+
+    <!-- Small grey label above inputs -->
+    <style name="TextAppearance.ElectricityBill.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">@color/text_muted</item>
     </style>
 </resources>

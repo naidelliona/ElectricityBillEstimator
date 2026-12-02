@@ -3,6 +3,7 @@ package com.example.electricitybill;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -13,23 +14,23 @@ import java.util.ArrayList;
 public class HistoryActivity extends AppCompatActivity {
 
     ListView listBills;
-    TextView textEmpty;
+    LinearLayout layoutEmpty;
+    TextView textCount, textSum;
     DBHelper dbHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        UiHelper.enableEdgeToEdge(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_history);
-
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true); // back arrow
-        }
+        UiHelper.setupToolbar(this, true);
 
         listBills = findViewById(R.id.listBills);
-        textEmpty = findViewById(R.id.textEmpty);
+        layoutEmpty = findViewById(R.id.layoutEmpty);
+        textCount = findViewById(R.id.textCount);
+        textSum = findViewById(R.id.textSum);
         dbHelper = new DBHelper(this);
 
-        // Tap a row -> open the detail page for that record
         listBills.setOnItemClickListener((parent, view, position, id) -> {
             Bill bill = (Bill) parent.getItemAtPosition(position);
             Intent intent = new Intent(this, DetailActivity.class);
@@ -47,12 +48,16 @@ public class HistoryActivity extends AppCompatActivity {
     private void loadBills() {
         ArrayList<Bill> bills = dbHelper.getAllBills();
         listBills.setAdapter(new BillAdapter(this, bills));
-        textEmpty.setVisibility(bills.isEmpty() ? View.VISIBLE : View.GONE);
-    }
 
-    @Override
-    public boolean onSupportNavigateUp() {
-        finish();
-        return true;
+        double sum = 0;
+        for (Bill b : bills) {
+            sum += b.finalCost;
+        }
+        textCount.setText(String.valueOf(bills.size()));
+        textSum.setText(BillCalculator.rm(sum));
+
+        boolean empty = bills.isEmpty();
+        layoutEmpty.setVisibility(empty ? View.VISIBLE : View.GONE);
+        listBills.setVisibility(empty ? View.GONE : View.VISIBLE);
     }
 }

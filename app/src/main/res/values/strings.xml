@@ -8,7 +8,6 @@
     <string name="github_url">https://github.com/naidelliona/ElectricityBillEstimator</string>
 
     <string-array name="months">
-        <item>-- Select month --</item>
         <item>January</item>
         <item>February</item>
         <item>March</item>
